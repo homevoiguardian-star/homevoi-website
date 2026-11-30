@@ -7,13 +7,54 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle } from "lucide-react";
 
-const HOMEVOI_APP_URL = "https://app.homevoi.in/";
-
 export default function HomevoiLanding() {
+  // Google Apps Script endpoints (keep as-is)
+  const START_PLAN_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbz5vyQ55nBM9yAAUixpAFd6OUutU0ZEtXWO9JXRv6bt7XkzEGYxfbsFy2TM-NXDLNJjnw/exec";
   const CONTACT_SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbzW1b7ztABVxH01uuFdUcMzLHqXGIMowDcn4gkH6oDSbUbM3iofPFosk5L13_9pW3dFxg/exec";
 
   const [activeService, setActiveService] = useState<"elderly" | "property" | null>(null);
+  const [showStartPlan, setShowStartPlan] = useState(false);
+  const [formState, setFormState] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    service: "",
+  });
+
+  // "Start Plan" submit
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const payload = new URLSearchParams({
+      name: formState.name,
+      email: formState.email,
+      phone: formState.phone,
+      service: formState.service,
+      source: "start_plan_modal",
+    }).toString();
+
+    try {
+      await fetch(START_PLAN_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        },
+        body: payload,
+      });
+
+      setShowStartPlan(false);
+      setFormState({ name: "", email: "", phone: "", service: "" });
+      alert("Thank you — our team will contact you within 24 hours to confirm details.");
+    } catch (error) {
+      console.error("Network or server error (start plan)", error);
+      alert(
+        "We couldn't confirm the request due to a network issue. Please email guardian@homevoi.in if this persists.",
+      );
+    }
+  };
 
   // Contact form submit
   const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -94,9 +135,9 @@ export default function HomevoiLanding() {
             </a>
             <Button
               className="bg-white text-slate-900 hover:bg-[#FFF4CC] hover:text-slate-900 transition-colors"
-              asChild
+              onClick={() => setShowStartPlan(true)}
             >
-              <a href={HOMEVOI_APP_URL}>Subscribe/Sign in to Homevoi</a>
+              Enquire about Homevoi
             </Button>
           </nav>
         </div>
@@ -118,8 +159,8 @@ export default function HomevoiLanding() {
             </p>
 
             <div className="mt-6 flex flex-wrap gap-4">
-              <Button className="px-8 py-3 text-sm md:text-base" asChild>
-                <a href={HOMEVOI_APP_URL}>Subscribe/Sign in to Homevoi</a>
+              <Button className="px-8 py-3 text-sm md:text-base" onClick={() => setShowStartPlan(true)}>
+                Enquire about Homevoi
               </Button>
               <Button
                 variant="ghost"
@@ -274,7 +315,7 @@ We stay present — so you can live peacefully, wherever you are.
               Monthly inspection, photo report, and escalation support. Ideal for regular oversight.
             </p>
             <div className="mt-4">
-              <Button asChild><a href={HOMEVOI_APP_URL}>Choose Starter</a></Button>
+              <Button onClick={() => setShowStartPlan(true)}>Choose Starter</Button>
             </div>
           </div>
 
@@ -285,7 +326,7 @@ We stay present — so you can live peacefully, wherever you are.
               Fortnightly visits, wellbeing check-ins, on-demand visits and endor coordination.
             </p>
             <div className="mt-4">
-              <Button asChild><a href={HOMEVOI_APP_URL}>Choose Essentials</a></Button>
+              <Button onClick={() => setShowStartPlan(true)}>Choose Essentials</Button>
             </div>
           </div>
 
@@ -297,7 +338,7 @@ We stay present — so you can live peacefully, wherever you are.
               priority response.
             </p>
             <div className="mt-4">
-              <Button asChild><a href="#contact">Contact Sales</a></Button>
+              <Button onClick={() => setShowStartPlan(true)}>Contact Sales</Button>
             </div>
           </div>
         </div>
@@ -437,14 +478,70 @@ We stay present — so you can live peacefully, wherever you are.
             </div>
 
             <div className="mt-6 flex justify-end gap-3">
-              <Button asChild>
-                <a href={HOMEVOI_APP_URL}>Start a Plan</a>
+              <Button
+                onClick={() => {
+                  setShowStartPlan(true);
+                  setActiveService(null);
+                }}
+              >
+                Start a Plan
               </Button>
               <Button variant="ghost" onClick={() => setActiveService(null)}>
                 Close
               </Button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* START PLAN MODAL */}
+      {showStartPlan && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center">
+          <div
+            className="absolute inset-0 bg-black/50"
+            onClick={() => setShowStartPlan(false)}
+          />
+          <form
+            onSubmit={handleSubmit}
+            className="relative max-w-xl mx-4 bg-white rounded-2xl shadow-xl p-6 w-full"
+          >
+            <h3 className="text-lg font-semibold">Request a Homevoi subscription</h3>
+            <p className="text-slate-600 mt-1">
+              Share your details and we’ll call you to discuss your plan and a start date.
+            </p>
+            <div className="mt-4 grid gap-3">
+              <Input
+                placeholder="Full name"
+                value={formState.name}
+                onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+              />
+              <Input
+                placeholder="Email address"
+                value={formState.email}
+                onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+              />
+              <Input
+                placeholder="Phone (with country code)"
+                value={formState.phone}
+                onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
+              />
+              <select
+                className="border rounded px-3 py-2"
+                value={formState.service}
+                onChange={(e) => setFormState({ ...formState, service: e.target.value })}
+              >
+                <option value="">Select service</option>
+                <option value="elderly">Elderly Wellbeing (add-on)</option>
+                <option value="property">Full Property Care (core plan)</option>
+              </select>
+              <div className="flex justify-end gap-3 mt-4">
+                <Button type="submit">Request a Call</Button>
+                <Button variant="ghost" type="button" onClick={() => setShowStartPlan(false)}>
+                  Cancel
+                </Button>
+              </div>
+            </div>
+          </form>
         </div>
       )}
 
