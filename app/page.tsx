@@ -139,7 +139,7 @@ export default function HomevoiLanding() {
               className="bg-white text-slate-900 hover:bg-[#FFF4CC] hover:text-slate-900 transition-colors"
               onClick={() => setShowStartPlan(true)}
             >
-              Subscribe to Homevoi
+              Subscribe/Sign in to Homevoi
             </Button>
           </nav>
         </div>
@@ -162,10 +162,7 @@ export default function HomevoiLanding() {
 
             <div className="mt-6 flex flex-wrap gap-4">
               <Button className="px-8 py-3 text-sm md:text-base" onClick={() => setShowStartPlan(true)}>
-                Subscribe to Homevoi
-              </Button>
-              <Button asChild variant="outline" className="px-8 py-3 text-sm md:text-base">
-                <a href={HOMEVOI_APP_URL}>App sign-in</a>
+                Subscribe/Sign in to Homevoi
               </Button>
               <Button
                 variant="ghost"
