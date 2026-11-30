@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle } from "lucide-react";
 
+const HOMEVOI_APP_URL = "https://app.homevoi.in/#sign-in";
+
 export default function HomevoiLanding() {
   // Google Apps Script endpoints (keep as-is)
   const START_PLAN_SCRIPT_URL =
@@ -137,7 +139,7 @@ export default function HomevoiLanding() {
               className="bg-white text-slate-900 hover:bg-[#FFF4CC] hover:text-slate-900 transition-colors"
               onClick={() => setShowStartPlan(true)}
             >
-              Subscribe / Book
+              Subscribe to Homevoi
             </Button>
           </nav>
         </div>
@@ -160,7 +162,10 @@ export default function HomevoiLanding() {
 
             <div className="mt-6 flex flex-wrap gap-4">
               <Button className="px-8 py-3 text-sm md:text-base" onClick={() => setShowStartPlan(true)}>
-                Subscribe to Guardian Plan
+                Subscribe to Homevoi
+              </Button>
+              <Button asChild variant="outline" className="px-8 py-3 text-sm md:text-base">
+                <a href={HOMEVOI_APP_URL}>App sign-in</a>
               </Button>
               <Button
                 variant="ghost"
@@ -505,10 +510,14 @@ We stay present — so you can live peacefully, wherever you are.
             onSubmit={handleSubmit}
             className="relative max-w-xl mx-4 bg-white rounded-2xl shadow-xl p-6 w-full"
           >
-            <h3 className="text-lg font-semibold">Start a Plan</h3>
+            <h3 className="text-lg font-semibold">Request a Homevoi subscription</h3>
             <p className="text-slate-600 mt-1">
-              Provide basic details and we will schedule a call to confirm scope, access and start
-              date. You will receive a written service agreement before the first visit.
+              Share your details so we can confirm your plan, set up your app access and agree
+              on a start date.
+            </p>
+            <p className="mt-2 text-sm text-slate-600">
+              Already have an account?{" "}
+              <a href={HOMEVOI_APP_URL} className="font-medium underline">Sign in to the app</a>
             </p>
             <div className="mt-4 grid gap-3">
               <Input
