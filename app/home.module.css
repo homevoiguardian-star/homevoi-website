@@ -17,7 +17,7 @@
 .actions { flex-wrap: wrap; gap: 10px; }
 .site a:focus-visible { outline: 3px solid #315bb3; outline-offset: 3px; }
 .main { display: grid; gap: clamp(44px, 6vw, 80px); padding-block: 32px 56px; }
-.hero { --hero-navy: #101d36; position: relative; background: var(--hero-navy); color: #fffaf0; border-radius: 26px; overflow: hidden; }
+.hero { --hero-sky: #5b7ebd; position: relative; background: linear-gradient(90deg, #345582, var(--hero-sky) 43%); color: #fffaf0; border-radius: 26px; overflow: hidden; }
 .heroCopy { position: relative; z-index: 1; width: 52%; padding: clamp(28px, 5vw, 68px); }
 .heroImage { position: absolute; inset: 0 0 0 43%; }
 .heroImage img { object-fit: cover; object-position: 72% center; }
@@ -25,14 +25,14 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--hero-navy), rgb(16 29 54 / 70%) 12%, transparent 32%);
+  background: linear-gradient(90deg, var(--hero-sky), rgb(91 126 189 / 48%) 10%, transparent 22%);
   pointer-events: none;
 }
 .kicker { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
 .hero h1 { font-size: clamp(2.65rem, 5.1vw, 4.65rem); line-height: 1; letter-spacing: -.065em; font-weight: 750; margin-block: 14px 18px; }
 .section p, .contact p { color: var(--muted); line-height: 1.55; }
-.hero .kicker { color: #f2ce78; }
-.heroCopy > p:not(.kicker) { color: #dbe6f4; line-height: 1.55; }
+.hero .kicker { color: #fff2cc; }
+.heroCopy > p:not(.kicker) { color: #fffaf0; line-height: 1.55; }
 .hero .actions { margin-top: 25px; }
 .hero .primary { background: #f2ce78; color: #101d36; }
 .hero .primary:hover { background: #ffde95; }
@@ -91,9 +91,9 @@
 .signIn:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 900px) {
-  .hero { display: flex; flex-direction: column; }
-  .heroCopy { width: 100%; padding-bottom: 24px; }
-  .heroImage { position: relative; inset: auto; aspect-ratio: 1672 / 941; }
+  .hero { display: flex; flex-direction: column; background: #345582; }
+  .heroCopy { width: 100%; padding-bottom: 24px; background: linear-gradient(180deg, #345582 65%, var(--hero-sky)); }
+  .heroImage { position: relative; inset: auto; aspect-ratio: 1671 / 941; }
   .heroImage img { object-fit: contain; object-position: center; }
-  .heroImage::after { background: linear-gradient(180deg, var(--hero-navy), transparent 13%); }
+  .heroImage::after { background: linear-gradient(180deg, var(--hero-sky), transparent 13%); }
 }
