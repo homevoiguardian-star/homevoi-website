@@ -84,8 +84,8 @@ export default function HomevoiLanding() {
             <div><h2 id="how-heading">How Guardian Works</h2></div>
           </div>
           <ol className={styles.steps}>
-            <li><h3>Tell Us About Your Home</h3><p>Share its location, size and what needs attention. We’ll confirm coverage and agree on access and the scope of your visits.</p></li>
-            <li><h3>We Take Care Of The Visits</h3><p>Your local team handles routine cleaning, garden upkeep and the scheduled property inspection.</p></li>
+            <li><h3>Tell Us About Your Home</h3><p>Share its location, size and what needs attention. We’ll confirm coverage and agree on access and the scope of our visits.</p></li>
+            <li><h3>We Take Care Of The Visits</h3><p>Our local team handles routine cleaning, garden upkeep and the scheduled property inspection.</p></li>
             <li><h3>See What Happened</h3><p>Review inspection photos and findings in the Homevoi app. If there’s a repair to consider, you decide whether it goes ahead.</p></li>
           </ol>
         </section>
