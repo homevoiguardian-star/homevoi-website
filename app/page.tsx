@@ -56,7 +56,7 @@ export default function HomevoiLanding() {
           <div className={styles.heroCopy}>
             <p className={styles.kicker}>Home care in Kottayam, Kerala</p>
             <h1 id="hero-heading">Your trusted presence back home.</h1>
-            <p>A home you can come back to, even when life takes you far away. Our Kottayam team checks, cleans and maintains your property, and shares updates you can review from wherever you live.</p>
+            <p>A home you can come back to, even when life takes you far away. Our team checks, cleans and maintains your property, and shares updates you can review from wherever you live.</p>
             <div className={styles.actions}>
               <a className={styles.primary} href="#guardian">Explore Guardian <ArrowUpRight size={17} aria-hidden="true" /></a>
               <a className={styles.secondary} href="#taskmaster">Explore TaskMaster</a>
@@ -115,7 +115,7 @@ export default function HomevoiLanding() {
             </ul>
           </div>
           <div className={styles.taskmasterBooking}>
-            <p className={styles.price}>From ₹499 <span>/ task</span></p>
+            <p className={styles.price}>From ₹299 <span>/ task</span></p>
             <p>We confirm the scope and price before booking.</p>
             <a className={styles.secondary} href={signupUrl}>Request a TaskMaster <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
@@ -126,6 +126,10 @@ export default function HomevoiLanding() {
             <div><h2 id="questions-heading">Common questions</h2></div>
           </div>
           <div className={styles.questions}>
+            <details>
+              <summary>What’s the story behind Homevoi?</summary>
+              <p>Our name was inspired by the Domovoi, a guardian spirit said to watch over the home in Russian folklore. We started Homevoi with that idea in mind. When you live far away, it helps to have someone nearby who can check on your home, take care of it, and keep you in the loop.</p>
+            </details>
             <details><summary>Can I arrange this from outside Kerala?</summary><p>Yes. Share your property details with us and we’ll discuss how the team can access the home. You can review inspection updates in the app from wherever you are.</p></details>
             <details><summary>What if my property is larger or needs extra work?</summary><p>We’ll confirm the scope and quote for larger properties, additional visits, heavy garden clearance or more extensive cleaning separately.</p></details>
             <details><summary>How are repairs handled?</summary><p>We coordinate an estimate for the work. You can review the scope and price before deciding whether to proceed.</p></details>
@@ -135,7 +139,7 @@ export default function HomevoiLanding() {
         <section id="contact" className={styles.contact} aria-labelledby="contact-heading">
           <div>
             <h2 id="contact-heading">Contact us</h2>
-            <p>Talk to our Kottayam team about your property or a task you need help with.</p>
+            <p>Talk to our team about your property or a task you need help with.</p>
             <address className={styles.officeAddress}>
               <strong>Homevoi Services Pvt Ltd</strong><br />
               R2, Centerspace Coworking, Annankunnu Road<br />
