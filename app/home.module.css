@@ -56,7 +56,7 @@
   .hero { display: flex; flex-direction: column; }
   .heroCopy { width: 100%; padding-bottom: 10px; }
   .heroImage img { padding: 0; }
-  .heroImage { position: relative; inset: auto; margin: 0 12px 12px; aspect-ratio: 1509 / 625; }
+  .heroImage { position: relative; inset: auto; margin: 0 12px 12px; aspect-ratio: 1672 / 941; border-radius: 14px; overflow: hidden; }
   .guardianGrid, .taskmaster { grid-template-columns: 1fr; }
   .taskmasterBooking { border-left: 0; border-top: 1px solid #5972a5; padding: 16px 0 0; }
 }
