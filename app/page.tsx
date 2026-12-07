@@ -1,33 +1,20 @@
 import Image from "next/image";
-import {
-  ArrowUpRight, BrushCleaning, ClipboardCheck, Leaf, Mail, Phone, Wrench,
-} from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import styles from "./home.module.css";
 
 const guardianServices = [
-  { icon: ClipboardCheck, title: "Monthly property inspection", description: "A local Homevoi representative checks the property and shares photographs and observations in the app, so you can spot issues and decide what needs attention." },
-  { icon: BrushCleaning, title: "Monthly interior clean", description: "Sweeping or vacuuming, mopping, reachable dusting and cobweb removal, plus a light wipe-down of kitchen and bathroom surfaces." },
-  { icon: Leaf, title: "Monthly garden upkeep", description: "Grass cutting, light weeding and pruning, and clearing routine cuttings within your plan’s plot limit." },
-  { icon: Wrench, title: "Repair quotes and coordination", description: "If a visit flags an issue, we can coordinate a repair quote. You review the scope and estimate before approving the work." },
+  { pose: "inspection", title: "Monthly Property Inspection", description: "A local Homevoi representative checks the property and shares photographs and observations in the app, so you can spot issues and decide what needs attention." },
+  { pose: "cleaning", title: "Monthly Interior Cleaning", description: "Sweeping or vacuuming, mopping, reachable dusting and cobweb removal, plus a light wipe-down of kitchen and bathroom surfaces." },
+  { pose: "garden", title: "Monthly Garden Upkeep", description: "Grass cutting, light weeding and pruning, and clearing routine cuttings within your plan’s plot limit." },
+  { pose: "repairs", title: "Repair Quotes And Coordination", description: "If a visit flags an issue, we can coordinate a repair quote. You review the scope and estimate before approving the work." },
 ];
 
 const phone = "+917012069145";
 const email = "guardian@homevoi.in";
 const signupUrl = "https://app.homevoi.in/";
 
-// Match the Guardian plan and TaskMaster sign-up artwork in Homevoi V2.
-const serviceIconPaths = {
-  guardian: "M3 10l9-7 9 7v10H3z M9 20v-7h6v7",
-  taskmaster: "M3 8h18v12H3z M8 8V4h8v4 M3 13h18 M10 13v2h4v-2",
-};
-
-function ServiceIcon({ service }: { service: keyof typeof serviceIconPaths }) {
-  return (
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={serviceIconPaths[service]} />
-    </svg>
-  );
+function ServiceCharacter({ pose }: { pose: string }) {
+  return <span className={styles.serviceCharacter} data-pose={pose} aria-hidden="true" />;
 }
 
 export default function HomevoiLanding() {
@@ -55,7 +42,7 @@ export default function HomevoiLanding() {
         <section className={styles.hero} aria-labelledby="hero-heading">
           <div className={styles.heroCopy}>
             <p className={styles.kicker}>Home care in Kottayam, Kerala</p>
-            <h1 id="hero-heading">Your trusted presence back home.</h1>
+            <h1 id="hero-heading">Your Trusted Presence Back Home.</h1>
             <p>A home you can come back to, even when life takes you far away. Our team checks, cleans and maintains your property, and shares updates you can review from wherever you live.</p>
             <div className={styles.actions}>
               <a className={styles.primary} href="#guardian">Explore Guardian <ArrowUpRight size={17} aria-hidden="true" /></a>
@@ -68,21 +55,23 @@ export default function HomevoiLanding() {
         </section>
 
         <section id="guardian" className={styles.section} aria-labelledby="guardian-heading">
-          <div className={styles.sectionHeading}>
-            <span className={styles.icon}><ServiceIcon service="guardian" /></span>
-            <div><h2 id="guardian-heading">Homevoi Guardian</h2><p>Ongoing care for your property, with updates you can follow from anywhere.</p></div>
+          <div className={`${styles.sectionHeading} ${styles.guardianHeading}`}>
+            <div>
+              <h2 id="guardian-heading">Homevoi Guardian</h2>
+              <p>Ongoing care for your property, with updates in the Homevoi app wherever you are.</p>
+            </div>
           </div>
           <div className={styles.guardianGrid}>
             <div className={styles.serviceGrid}>
-              {guardianServices.map(({ icon: Icon, title, description }) => (
+              {guardianServices.map(({ pose, title, description }) => (
                 <article className={styles.service} key={title}>
-                  <span className={styles.icon}><Icon size={21} aria-hidden="true" /></span>
+                  <ServiceCharacter pose={pose} />
                   <div><h3>{title}</h3><p>{description}</p></div>
                 </article>
               ))}
             </div>
             <aside className={styles.priceCard} aria-label="Guardian subscription price">
-              <h3>Guardian subscription</h3>
+              <h3>Guardian Subscription</h3>
               <p className={styles.price}>₹7,999 <span>/ month</span></p>
               <p>Covers homes up to 1,800 sq ft, up to 3 bedrooms, and plots up to 10 cents. Larger homes and plots are quoted separately.</p>
               <a className={styles.primary} href={signupUrl}>Sign up for Homevoi Guardian <ArrowUpRight size={17} aria-hidden="true" /></a>
@@ -92,18 +81,18 @@ export default function HomevoiLanding() {
 
         <section aria-labelledby="how-heading">
           <div className={styles.sectionHeading}>
-            <div><h2 id="how-heading">How Guardian works</h2></div>
+            <div><h2 id="how-heading">How Guardian Works</h2></div>
           </div>
           <ol className={styles.steps}>
-            <li><h3>Tell us about your home</h3><p>Share its location, size and what needs attention. We’ll confirm coverage and agree on access and the scope of your visits.</p></li>
-            <li><h3>We take care of the visits</h3><p>Your local team handles routine cleaning, garden upkeep and the scheduled property inspection.</p></li>
-            <li><h3>See what happened</h3><p>Review inspection photos and findings in the Homevoi app. If there’s a repair to consider, you decide whether it goes ahead.</p></li>
+            <li><h3>Tell Us About Your Home</h3><p>Share its location, size and what needs attention. We’ll confirm coverage and agree on access and the scope of your visits.</p></li>
+            <li><h3>We Take Care Of The Visits</h3><p>Your local team handles routine cleaning, garden upkeep and the scheduled property inspection.</p></li>
+            <li><h3>See What Happened</h3><p>Review inspection photos and findings in the Homevoi app. If there’s a repair to consider, you decide whether it goes ahead.</p></li>
           </ol>
         </section>
 
         <section id="taskmaster" className={styles.taskmaster} aria-labelledby="taskmaster-heading">
           <div>
-            <span className={styles.icon}><ServiceIcon service="taskmaster" /></span>
+            <ServiceCharacter pose="taskmaster" />
             <p className={styles.kicker}>On-demand assistance</p>
             <h2 id="taskmaster-heading">Homevoi TaskMaster</h2>
             <p>Request a one-off task in the Homevoi app. A local representative handles the work, and you can track progress from wherever you are.</p>
@@ -123,7 +112,7 @@ export default function HomevoiLanding() {
 
         <section aria-labelledby="questions-heading">
           <div className={styles.sectionHeading}>
-            <div><h2 id="questions-heading">Common questions</h2></div>
+            <div><h2 id="questions-heading">Common Questions</h2></div>
           </div>
           <div className={styles.questions}>
             <details>
@@ -138,7 +127,7 @@ export default function HomevoiLanding() {
 
         <section id="contact" className={styles.contact} aria-labelledby="contact-heading">
           <div>
-            <h2 id="contact-heading">Contact us</h2>
+            <h2 id="contact-heading">Contact Us</h2>
             <p>Talk to our team about your property or a task you need help with.</p>
             <address className={styles.officeAddress}>
               <strong>Homevoi Services Pvt Ltd</strong><br />
