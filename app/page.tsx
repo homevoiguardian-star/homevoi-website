@@ -63,7 +63,7 @@ export default function HomevoiLanding() {
             </div>
           </div>
           <div className={styles.heroImage}>
-            <Image src="/images/homevoi-guardian-hero.webp" alt="A Homevoi wizard sits by the gate of a warmly lit home at dusk" fill sizes="(max-width: 760px) 100vw, 47vw" priority />
+            <Image src="/images/homevoi-guardian-hero.webp" alt="A Homevoi wizard sits by the gate of a warmly lit home at dusk" fill sizes="(max-width: 900px) 100vw, (max-width: 1228px) 57vw, 672px" priority />
           </div>
         </section>
 
