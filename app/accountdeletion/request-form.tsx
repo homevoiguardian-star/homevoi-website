@@ -59,6 +59,6 @@ export default function DeletionForm() {
       {error && <p className={styles.error} role="alert">{error}</p>}
       <button type="submit" className={styles.submit} aria-busy={pending}>{pending ? "Sending Request…" : "Send Deletion Request"}<ArrowRight size={17} aria-hidden="true" /></button>
     </fieldset>
-    <p className={styles.delivery}>Sent securely to <a href="mailto:guardian@homevoi.in">guardian@homevoi.in</a> for manual review.</p>
+    <p className={styles.delivery}>Sent securely to <a href="mailto:guardian@homevoi.in">guardian@homevoi.in</a> for manual review.<br /><Link href="/privacypolicy">Read Our Privacy Policy</Link></p>
   </form>;
 }
