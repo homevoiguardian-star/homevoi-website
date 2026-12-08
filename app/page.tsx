@@ -9,7 +9,7 @@ const guardianServices = [
   { pose: "repairs", title: "Repair Quotes And Coordination", description: "If a visit flags an issue, we can coordinate a repair quote. You review the scope and estimate before approving the work." },
 ];
 
-const phone = "+917012069145";
+const phone = "+919495254399";
 const email = "guardian@homevoi.in";
 const signupUrl = "https://app.homevoi.in/";
 
@@ -136,7 +136,7 @@ export default function HomevoiLanding() {
             </address>
           </div>
           <div className={styles.actions}>
-            <a className={styles.primary} href={`tel:${phone}`}><Phone size={16} aria-hidden="true" /> +91 70120 69145</a>
+            <a className={styles.primary} href={`tel:${phone}`}><Phone size={16} aria-hidden="true" /> +91 94952 54399</a>
             <a className={styles.secondary} href={`mailto:${email}?subject=Homevoi%20enquiry`}><Mail size={17} aria-hidden="true" /> {email}</a>
           </div>
         </section>
