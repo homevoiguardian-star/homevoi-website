@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: "/privacy-policy", destination: "/privacypolicy", permanent: true }];
+  },
   async rewrites() {
     return [{ source: "/api/accountdeletion", destination: `${process.env.HOMEVOI_PORTAL_API_ORIGIN || "https://app.homevoi.in"}/api/accountdeletion` }];
   },

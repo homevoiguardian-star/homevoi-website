@@ -145,6 +145,7 @@ export default function HomevoiLanding() {
 
       <footer className={styles.footer}>
         <span>© {new Date().getFullYear()} Homevoi Services Pvt Ltd</span>
+        <Link href="/privacypolicy">Privacy Policy</Link>
         <Link href="/accountdeletion">Account Deletion</Link>
       </footer>
     </div>
