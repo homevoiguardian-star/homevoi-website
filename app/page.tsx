@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import styles from "./home.module.css";
 
@@ -144,6 +145,7 @@ export default function HomevoiLanding() {
 
       <footer className={styles.footer}>
         <span>© {new Date().getFullYear()} Homevoi Services Pvt Ltd</span>
+        <Link href="/accountdeletion">Account Deletion</Link>
       </footer>
     </div>
   );
