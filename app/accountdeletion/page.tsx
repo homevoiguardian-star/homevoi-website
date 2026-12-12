@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function AccountDeletion() {
   return <div className={styles.page}>
     <header className={styles.header}><div className={styles.headerInner}>
-      <Link className={styles.brand} href="/" aria-label="Homevoi home"><Image src="/logo.png" alt="" width={40} height={44} /><span><strong>Homevoi</strong><small>Your trusted presence back home</small></span></Link>
+      <Link className={styles.brand} href="/" aria-label="Homevoi home"><Image src="/homevoi-guardian-logo.webp" alt="" width={40} height={44} /><span><strong>Homevoi</strong><small>Your trusted presence back home</small></span></Link>
       <Link className={styles.back} href="/"><ArrowLeft size={16} aria-hidden="true" /><span>Back to Home</span></Link>
     </div></header>
     <main className={styles.main}>
