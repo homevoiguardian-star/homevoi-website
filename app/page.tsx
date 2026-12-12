@@ -24,7 +24,7 @@ export default function HomevoiLanding() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <a className={styles.brand} href="#" aria-label="Homevoi home">
-            <Image src="/logo.png" alt="" width={38} height={38} />
+            <Image src="/homevoi-guardian-logo.webp" alt="" width={38} height={38} />
             Homevoi
           </a>
           <nav aria-label="Main navigation" className={styles.nav}>
@@ -32,10 +32,7 @@ export default function HomevoiLanding() {
             <a href="#taskmaster">TaskMaster</a>
             <a href="#contact">Contact</a>
           </nav>
-          <div className={styles.accountActions}>
-            <a className={styles.signIn} href={`${signupUrl}#sign-in`}>Sign in</a>
-            <a className={styles.primary} href={signupUrl}>Sign up</a>
-          </div>
+          <a className={`${styles.primary} ${styles.accountLink}`} href={signupUrl}>Sign In / Sign Up</a>
         </div>
       </header>
 

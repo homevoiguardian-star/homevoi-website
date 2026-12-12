@@ -1,17 +1,32 @@
 .site { --ink: #172554; --muted: #475569; --line: #dbe5f2; --paper: #f8fafc; background: var(--paper); color: var(--ink); min-height: 100vh; }
-.header { border-bottom: 1px solid #8f6c10; background: linear-gradient(100deg, #d4af37, #c89a1b 55%, #b38414); color: #16213a; box-shadow: 0 2px 8px #17255420; }
-.header .primary { background: white; color: #172554; }
-.header .primary:hover { background: #fff4cc; }
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background:
+    radial-gradient(ellipse 82% 118% at 12% -10%, rgb(218 168 54 / 74%), rgb(231 184 75 / 40%) 45%, transparent 93%),
+    radial-gradient(ellipse 75% 122% at 88% -16%, rgb(219 171 63 / 67%), rgb(238 198 103 / 30%) 50%, transparent 94%),
+    var(--paper);
+  color: #16213a;
+}
 .headerInner, .main, .footer { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
 .headerInner, .footer, .nav, .actions, .brand { display: flex; align-items: center; gap: 16px; }
-.headerInner { min-height: 76px; }
-.brand { font-size: 1.4rem; font-weight: 750; gap: 9px; }
+.headerInner { min-height: 60px; }
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/homevoi-manrope-700.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+.brand { font-family: Manrope, sans-serif; font-size: 1.4rem; font-weight: 700; gap: 9px; }
 .brand img { object-fit: contain; }
 .nav { margin-left: auto; gap: clamp(12px, 2.4vw, 32px); font-size: .92rem; font-weight: 600; }
 .nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .primary, .secondary { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 11px 17px; min-height: 44px; border-radius: 10px; border: 1px solid transparent; font-size: .9rem; font-weight: 650; }
 .primary { background: var(--ink); color: white; }
 .primary:hover { background: #244384; }
+.accountLink { flex-shrink: 0; white-space: nowrap; }
 .secondary { background: white; color: var(--ink); border-color: var(--line); }
 .secondary:hover { background: #fff4cc; }
 .actions { flex-wrap: wrap; gap: 10px; }
@@ -39,7 +54,7 @@
 .hero .secondary { background: transparent; border-color: #b1bfd4; color: #fffaf0; }
 .hero .secondary:hover { background: rgb(255 255 255 / 12%); }
 .hero a:focus-visible { outline-color: #fff4cc; }
-.section, .taskmaster, .contact { scroll-margin-top: 24px; }
+.section, .taskmaster, .contact { scroll-margin-top: 76px; }
 .sectionHeading { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
 .site h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); font-weight: 750; line-height: 1.13; letter-spacing: -.04em; }
 .sectionHeading p, .contact p { margin-top: 6px; }
@@ -77,9 +92,9 @@
 .footer { justify-content: center; text-align: center; border-top: 1px solid var(--line); padding-block: 22px; font-size: .84rem; color: var(--muted); }
 @media (max-width: 760px) {
   .headerInner, .main, .footer { width: calc(100% - 32px); }
-  .headerInner { min-height: 64px; }
+  .headerInner { min-height: 54px; }
   .nav { display: none; }
-  .accountActions { margin-left: auto; }
+  .accountLink { margin-left: auto; padding-inline: 12px; }
   .guardianGrid, .taskmaster { grid-template-columns: 1fr; }
   .taskmasterBooking { border-left: 0; border-top: 1px solid #5972a5; padding: 16px 0 0; }
 }
@@ -98,10 +113,6 @@
 
 .officeAddress { margin-top: 14px; color: var(--muted); font-style: normal; line-height: 1.55; }
 .officeAddress strong { color: var(--ink); }
-
-.accountActions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
-.signIn { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; font-size: .9rem; font-weight: 650; white-space: nowrap; }
-.signIn:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (max-width: 900px) {
   .hero { display: flex; flex-direction: column; background: #345582; }
