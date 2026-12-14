@@ -5,7 +5,7 @@ const siteUrl = "https://homevoi.in";
 const title = "Homevoi | Your trusted presence back home";
 const description =
   "Property care and on-demand local help in Kottayam, Kerala. Explore Homevoi Guardian and TaskMaster.";
-const shareImage = "/images/homevoi-share.jpg";
+const shareImage = "/images/homevoi-guardian-share.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     images: [{
       url: shareImage,
       width: 1200,
-      height: 630,
+      height: 600,
       type: "image/jpeg",
-      alt: "Homevoi. Your trusted presence back home. Property care and local help in Kottayam, Kerala.",
+      alt: "Homevoi Guardian banner",
     }],
   },
   twitter: {
