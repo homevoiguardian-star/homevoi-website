@@ -1,0 +1,8 @@
+.controls { background:#f8fafc;color:#172554;font-size:.875rem;text-align:center;padding:0 12px 16px; }
+.controls button { cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:10px; }
+.prompt { position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(880px,94vw);background:white;border:1px solid #c7d4e4;box-shadow:0 6px 35px #17255426;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px 20px;z-index:20;border-radius:16px;text-align:left;line-height:1.5; }
+.prompt a { text-decoration:underline; }
+.prompt div { display:flex;gap:10px;flex-shrink:0; }
+.prompt button { border:1px solid #8596b4;border-radius:9px;font-weight:650;text-decoration:none;min-height:44px; }
+.prompt button:hover { background:#eef5ff; }
+@media(max-width:720px){.prompt{flex-direction:column;align-items:stretch;gap:10px;padding:14px;font-size:.82rem}.prompt button{flex:1;padding:8px}}

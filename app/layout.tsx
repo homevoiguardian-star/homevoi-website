@@ -1,3 +1,4 @@
+import Analytics from "./analytics";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -49,6 +50,7 @@ export default function RootLayout({
     <html lang="en-IN">
       <body className="antialiased">
         {children}
+        <Analytics />
       </body>
     </html>
   );
