@@ -34,8 +34,9 @@ export const metadata: Metadata = {
     images: [shareImage],
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: { url: "/guardian-icon.png", type: "image/png", sizes: "192x192" },
+    shortcut: "/guardian-icon.png",
+    apple: "/guardian-icon.png",
   },
 };
 
