@@ -38,7 +38,7 @@ const business = {
   makesOffer: [
     {
       "@type": "Offer",
-      url: siteUrl + "/#guardian",
+      url: siteUrl + "/guardian",
       itemOffered: {
         "@type": "Service",
         name: "Homevoi Guardian",
@@ -50,7 +50,7 @@ const business = {
     },
     {
       "@type": "Offer",
-      url: siteUrl + "/#taskmaster",
+      url: siteUrl + "/taskmaster",
       itemOffered: {
         "@type": "Service",
         name: "Homevoi TaskMaster",
@@ -123,6 +123,7 @@ export default function HomevoiLanding() {
               <p className={styles.price}>₹7,999 <span>/ month</span></p>
               <p>Covers homes up to 1,800 sq ft, up to 3 bedrooms, and plots up to 10 cents. Larger homes and plots are quoted separately.</p>
               <a className={styles.primary} href={signupUrl}>Sign up for Homevoi Guardian <ArrowUpRight size={17} aria-hidden="true" /></a>
+              <Link className={styles.detailLink} href="/guardian">View Guardian coverage and pricing →</Link>
             </aside>
           </div>
         </section>
@@ -155,6 +156,7 @@ export default function HomevoiLanding() {
             <p className={styles.price}>From ₹299 <span>/ task</span></p>
             <p>We confirm the scope and price before booking.</p>
             <a className={styles.secondary} href={signupUrl}>Request a TaskMaster <ArrowUpRight size={17} aria-hidden="true" /></a>
+              <Link className={styles.detailLink} href="/taskmaster">See TaskMaster errands and booking details →</Link>
           </div>
         </section>
 

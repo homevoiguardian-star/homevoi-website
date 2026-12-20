@@ -121,3 +121,7 @@
   .heroImage img { object-fit: contain; object-position: center; }
   .heroImage::after { background: linear-gradient(180deg, var(--hero-sky), transparent 13%); }
 }
+
+.serviceTitle { font-weight: 750; font-size: clamp(2rem, 4.3vw, 3.7rem); line-height: 1.06; letter-spacing: -.045em; margin: 12px 0 18px; }
+.serviceTitle + p { color: #e7f3ff; line-height: 1.6; max-width: 57ch; }
+.detailLink { display: block; width: fit-content; text-decoration: underline; text-underline-offset: 4px; font-weight: 650; font-size: .95rem; }
