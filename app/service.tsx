@@ -42,7 +42,7 @@ export function ServicePage({ service: p }: { service: Service }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema)}} />
     <header className={s.header}><div className={s.headerInner}>
       <Link className={s.brand} href="/"><Image src="/homevoi-guardian-logo.webp" alt="" width={38} height={38} />Homevoi</Link>
-      <nav className={s.nav}><Link href="/guardian">Guardian</Link><Link href="/taskmaster">TaskMaster</Link><Link href="/#contact">Contact</Link></nav>
+      <nav className={s.nav}><Link href="/guardian">Guardian</Link><Link href="/taskmaster">TaskMaster</Link><Link href="/#contact">Contact</Link><Link href="/guides">Guides</Link></nav>
       <a className={s.primary+" "+s.accountLink} href="https://app.homevoi.in/">Open app</a>
     </div></header>
     <main className={s.main}>
@@ -76,6 +76,6 @@ export function ServicePage({ service: p }: { service: Service }) {
         {monthly ? "Need a one-off errand? Explore TaskMaster" : "Looking for monthly property care? Explore Guardian"} →
       </Link>
     </main>
-    <footer className={s.footer}><Link href="/">Homevoi</Link><Link href="/privacypolicy">Privacy Policy</Link></footer>
+    <footer className={s.footer}><Link href="/">Homevoi</Link><Link href="/guides">Homevoi Guides</Link> <Link href="/privacypolicy">Privacy Policy</Link></footer>
   </div>;
 }

@@ -81,7 +81,7 @@ export default function HomevoiLanding() {
             <a href="#guardian">Guardian</a>
             <a href="#taskmaster">TaskMaster</a>
             <a href="#contact">Contact</a>
-          </nav>
+          <Link href="/guides">Guides</Link></nav>
           <a className={`${styles.primary} ${styles.accountLink}`} href={signupUrl}>Sign In / Sign Up</a>
         </div>
       </header>
@@ -160,6 +160,11 @@ export default function HomevoiLanding() {
           </div>
         </section>
 
+        <section className={styles.contact}>
+          <div><h2>Homevoi Guides</h2><p>Plan a home visit, estimate annual costs or prepare for the Kerala monsoon.</p></div>
+          <Link className={styles.primary} href="/guides">Explore the guides →</Link>
+        </section>
+
         <section aria-labelledby="questions-heading">
           <div className={styles.sectionHeading}>
             <div><h2 id="questions-heading">Common Questions</h2></div>
@@ -196,7 +201,7 @@ export default function HomevoiLanding() {
 
       <footer className={styles.footer}>
         <span>© {new Date().getFullYear()} Homevoi Services Pvt Ltd</span>
-        <Link href="/privacypolicy">Privacy Policy</Link>
+        <Link href="/guides">Homevoi Guides</Link> <Link href="/privacypolicy">Privacy Policy</Link>
         <Link href="/accountdeletion">Account Deletion</Link>
       </footer>
     </div>
