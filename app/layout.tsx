@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = "https://homevoi.in";
-const title = "Homevoi | Your trusted presence back home";
+import { siteUrl } from "./site";
+const title = "Homevoi | Property Care & Local Assistance in Kottayam";
 const description =
-  "Property care and on-demand local help in Kottayam, Kerala. Explore Homevoi Guardian and TaskMaster.";
+  "Professional property care and local assistance in Kottayam, Kerala. From home inspections, cleaning and gardening to everyday tasks, managed through one app.";
 const shareImage = "/images/homevoi-guardian-share.jpg";
 
 export const metadata: Metadata = {
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
+    locale: "en_IN",
     url: "/",
     siteName: "Homevoi",
     title,
@@ -44,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body className="antialiased">
         {children}
       </body>

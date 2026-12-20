@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://homevoi.in/sitemap.xml
+Sitemap: https://www.homevoi.in/sitemap.xml

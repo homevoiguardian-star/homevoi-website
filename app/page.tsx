@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { siteUrl } from "./site";
 import styles from "./home.module.css";
 
 const guardianServices = [
@@ -14,6 +15,54 @@ const phone = "+919495254399";
 const email = "guardian@homevoi.in";
 const signupUrl = "https://app.homevoi.in/";
 
+const business = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": siteUrl + "/#business",
+  name: "Homevoi",
+  legalName: "Homevoi Services Pvt Ltd",
+  url: siteUrl + "/",
+  logo: siteUrl + "/homevoi-guardian-logo.webp",
+  image: siteUrl + "/images/homevoi-guardian-share.jpg",
+  telephone: phone,
+  email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "R2, Centerspace Coworking, Annankunnu Road",
+    addressLocality: "Kottayam",
+    addressRegion: "Kerala",
+    postalCode: "686001",
+    addressCountry: "IN",
+  },
+  areaServed: "Kottayam, Kerala",
+  makesOffer: [
+    {
+      "@type": "Offer",
+      url: siteUrl + "/#guardian",
+      itemOffered: {
+        "@type": "Service",
+        name: "Homevoi Guardian",
+        serviceType: "Monthly property inspection, interior cleaning and garden upkeep",
+      },
+      priceSpecification: {
+        "@type": "UnitPriceSpecification", priceCurrency: "INR", price: 7999, unitText: "month",
+      },
+    },
+    {
+      "@type": "Offer",
+      url: siteUrl + "/#taskmaster",
+      itemOffered: {
+        "@type": "Service",
+        name: "Homevoi TaskMaster",
+        serviceType: "Local assistance with errands and technician coordination",
+      },
+      priceSpecification: {
+        "@type": "UnitPriceSpecification", priceCurrency: "INR", minPrice: 299, unitText: "task",
+      },
+    },
+  ],
+};
+
 function ServiceCharacter({ pose }: { pose: string }) {
   return <span className={styles.serviceCharacter} data-pose={pose} aria-hidden="true" />;
 }
@@ -21,6 +70,7 @@ function ServiceCharacter({ pose }: { pose: string }) {
 export default function HomevoiLanding() {
   return (
     <div className={styles.site}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }} />
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <a className={styles.brand} href="#" aria-label="Homevoi home">
@@ -39,9 +89,9 @@ export default function HomevoiLanding() {
       <main className={styles.main}>
         <section className={styles.hero} aria-labelledby="hero-heading">
           <div className={styles.heroCopy}>
-            <p className={styles.kicker}>Home care in Kottayam, Kerala</p>
+            <p className={styles.kicker}>Property Care &amp; Local Assistance</p>
             <h1 id="hero-heading">Your Trusted Presence Back Home.</h1>
-            <p>A home you can come back to, even when life takes you far away. Our team checks, cleans and maintains your property, and shares updates you can review from wherever you live.</p>
+            <p>Our Kottayam team checks your home, cleans the rooms and tends the garden. Review photos and inspection notes or request help with everyday tasks in the Homevoi app.</p>
             <div className={styles.actions}>
               <a className={styles.primary} href="#guardian">Explore Guardian <ArrowUpRight size={17} aria-hidden="true" /></a>
               <a className={styles.secondary} href="#taskmaster">Explore TaskMaster</a>
@@ -56,7 +106,7 @@ export default function HomevoiLanding() {
           <div className={`${styles.sectionHeading} ${styles.guardianHeading}`}>
             <div>
               <h2 id="guardian-heading">Homevoi Guardian</h2>
-              <p>Ongoing care for your property, with updates in the Homevoi app wherever you are.</p>
+              <p>Monthly home maintenance for NRIs and families living away from Kottayam.</p>
             </div>
           </div>
           <div className={styles.guardianGrid}>
@@ -91,7 +141,7 @@ export default function HomevoiLanding() {
         <section id="taskmaster" className={styles.taskmaster} aria-labelledby="taskmaster-heading">
           <div>
             <ServiceCharacter pose="taskmaster" />
-            <p className={styles.kicker}>On-demand assistance</p>
+            <p className={styles.kicker}>Local assistance in Kottayam</p>
             <h2 id="taskmaster-heading">Homevoi TaskMaster</h2>
             <p>Request a one-off task in the Homevoi app. A local representative handles the work, and you can track progress from wherever you are.</p>
             <ul className={styles.taskExamples}>
@@ -113,11 +163,13 @@ export default function HomevoiLanding() {
             <div><h2 id="questions-heading">Common Questions</h2></div>
           </div>
           <div className={styles.questions}>
+            <details><summary>Can you look after a locked house in Kottayam?</summary><p>Yes. Share the location and size of your home so we can confirm coverage and agree on access before the first visit. With Guardian, you can review photos of the property and approve repair estimates from wherever you live.</p></details>
+            <details><summary>Which service should I use for a one-off errand?</summary><p>Choose TaskMaster for requests such as a pharmacy pickup or arranging a plumber. Tasks start at ₹299. We confirm the work and price before you book.</p></details>
             <details>
               <summary>What’s the story behind Homevoi?</summary>
               <p>Our name was inspired by the Domovoi, a guardian spirit said to watch over the home in Russian folklore. We started Homevoi with that idea in mind. When you live far away, it helps to have someone nearby who can check on your home, take care of it, and keep you in the loop.</p>
             </details>
-            <details><summary>Can I arrange this from outside Kerala?</summary><p>Yes. Share your property details with us and we’ll discuss how the team can access the home. You can review inspection updates in the app from wherever you are.</p></details>
+            <details><summary>Can I arrange property care from abroad?</summary><p>Yes. Share your property details with us and we’ll discuss how the team can access the home. You can review inspection updates in the app from wherever you are.</p></details>
             <details><summary>What if my property is larger or needs extra work?</summary><p>We’ll confirm the scope and quote for larger properties, additional visits, heavy garden clearance or more extensive cleaning separately.</p></details>
             <details><summary>How are repairs handled?</summary><p>We coordinate an estimate for the work. You can review the scope and price before deciding whether to proceed.</p></details>
           </div>
