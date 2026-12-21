@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { logo } from "../site";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Mail, ShieldCheck } from "lucide-react";
@@ -8,8 +9,9 @@ import styles from "./privacy.module.css";
 export const metadata: Metadata = {
   title: "Privacy Policy | Homevoi",
   description: "How Homevoi collects, uses and protects information across our website, app, Guardian and TaskMaster services, and how to contact us about your data.",
+  twitter: { card: "summary", images: [logo], title: "Privacy Policy | Homevoi" },
   alternates: { canonical: "/privacypolicy" },
-  openGraph: { title: "Privacy Policy | Homevoi", url: "/privacypolicy", description: "Learn how Homevoi handles your personal information and how to make a privacy request." },
+  openGraph: { images: [logo], title: "Privacy Policy | Homevoi", url: "/privacypolicy", description: "Learn how Homevoi handles your personal information and how to make a privacy request." },
 };
 
 const sections = [
@@ -21,7 +23,7 @@ const sections = [
 export default function PrivacyPolicy() {
   return <div className={styles.page}>
     <header className={brand.header}><div className={brand.headerInner}>
-      <Link className={brand.brand} href="/" aria-label="Homevoi home"><Image src="/homevoi-guardian-logo.webp" alt="" width={40} height={44} /><span><strong>Homevoi</strong><small>Your trusted presence back home</small></span></Link>
+      <Link className={brand.brand} href="/" aria-label="Homevoi home"><Image src={logo} unoptimized loading="eager" alt="" width={40} height={44} /><span><strong>Homevoi</strong><small>Your trusted presence back home</small></span></Link>
       <Link className={brand.back} href="/"><ArrowLeft size={16} aria-hidden="true" /><span>Back to Home</span></Link>
     </div></header>
     <main className={styles.main}>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
-import { siteUrl } from "./site";
+import { siteUrl, logo, shareImage } from "./site";
 import styles from "./home.module.css";
 
 const guardianServices = [
@@ -22,8 +22,8 @@ const business = {
   name: "Homevoi",
   legalName: "Homevoi Services Pvt Ltd",
   url: siteUrl + "/",
-  logo: siteUrl + "/homevoi-guardian-logo.webp",
-  image: siteUrl + "/images/homevoi-guardian-share.jpg",
+  logo: siteUrl + logo,
+  image: siteUrl + shareImage,
   telephone: phone,
   email,
   address: {
@@ -74,7 +74,7 @@ export default function HomevoiLanding() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <a className={styles.brand} href="#" aria-label="Homevoi home">
-            <Image src="/homevoi-guardian-logo.webp" alt="" width={38} height={38} />
+            <Image src={logo} unoptimized loading="eager" alt="" width={38} height={38} />
             Homevoi
           </a>
           <nav aria-label="Main navigation" className={styles.nav}>

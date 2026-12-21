@@ -2,11 +2,11 @@ import Analytics from "./analytics";
 import type { Metadata } from "next";
 import "./globals.css";
 
-import { siteUrl } from "./site";
+import { siteUrl, logo, shareImage } from "./site";
 const title = "Homevoi | Property Care & Local Assistance in Kottayam";
 const description =
   "Professional property care and local assistance in Kottayam, Kerala. From home inspections, cleaning and gardening to everyday tasks, managed through one app.";
-const shareImage = "/images/homevoi-guardian-share.jpg";
+
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     images: [shareImage],
   },
   icons: {
-    icon: { url: "/guardian-icon.png", type: "image/png", sizes: "192x192" },
-    shortcut: "/guardian-icon.png",
-    apple: "/guardian-icon.png",
+    icon: { url: logo, type: "image/png", sizes: "192x192" },
+    shortcut: logo,
+    apple: logo,
   },
 };
 

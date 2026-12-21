@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { siteUrl } from "./site";
+import { siteUrl, logo, shareImage } from "./site";
 import s from "./home.module.css";
 
 type Service = {
@@ -18,7 +18,7 @@ type Service = {
 };
 
 export function serviceMetadata({ path, title, description }: Service): Metadata {
-  const images = [path === "/guardian" ? "/images/homevoi-guardian-share.jpg" : "/homevoi-guardian-logo.webp"];
+  const images = [path === "/guardian" ? shareImage : logo];
   return {
     title, description, alternates: { canonical: path },
     openGraph: { type: "website", title, description, siteName: "Homevoi", locale: "en_IN", url: path, images },
@@ -41,7 +41,7 @@ export function ServicePage({ service: p }: { service: Service }) {
   return <div className={s.site}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema)}} />
     <header className={s.header}><div className={s.headerInner}>
-      <Link className={s.brand} href="/"><Image src="/homevoi-guardian-logo.webp" alt="" width={38} height={38} />Homevoi</Link>
+      <Link className={s.brand} href="/"><Image src={logo} unoptimized loading="eager" alt="" width={38} height={38} />Homevoi</Link>
       <nav className={s.nav}><Link href="/guardian">Guardian</Link><Link href="/taskmaster">TaskMaster</Link><Link href="/#contact">Contact</Link><Link href="/guides">Guides</Link></nav>
       <a className={s.primary+" "+s.accountLink} href="https://app.homevoi.in/">Open app</a>
     </div></header>

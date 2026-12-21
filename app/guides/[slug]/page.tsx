@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { siteUrl } from "../../site";
+import { siteUrl, logo } from "../../site";
 import { guides } from "../content";
 import Budget from "../budget";
 import g from "../guides.module.css";
@@ -17,14 +17,14 @@ export async function generateMetadata(props: Props){
   const description=item.intro;
   const url="/guides/"+item.slug;
   return {title,description,alternates:{canonical:url},
-    openGraph:{title,description,url,type:"article",siteName:"Homevoi"},
-    twitter:{title,description,card:"summary"}};
+    openGraph:{images:[logo],title,description,url,type:"article",siteName:"Homevoi"},
+    twitter:{images:[logo],title,description,card:"summary"}};
 }
 export default async function Article(props: Props){
   const item=await findGuide(props);
   const next=guides.find(other=>other.slug===item.next)!;
   const schema={"@context":"https://schema.org","@type":"Article",headline:item.title,description:item.intro,
-    mainEntityOfPage:siteUrl+"/guides/"+item.slug,author:{"@type":"Organization",name:"Homevoi",url:siteUrl}};
+    mainEntityOfPage:siteUrl+"/guides/"+item.slug,author:{"@type":"Organization",name:"Homevoi",url:siteUrl,logo:siteUrl+logo}};
   return <article className={g.article}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
     <span><Link href="/guides">Homevoi Guides</Link> / {item.topic}</span>

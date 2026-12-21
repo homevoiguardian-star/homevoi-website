@@ -1,3 +1,4 @@
+import { logo } from "../site";
 import Link from "next/link";
 import { guides } from "./content";
 import g from "./guides.module.css";
@@ -5,8 +6,8 @@ const title = "Kerala Home Care Guides for NRIs & Families | Homevoi";
 const description = "Plan a visit to a locked house, estimate annual maintenance costs and arrange errands for family in Kottayam with practical guides from Homevoi.";
 export const metadata = {
   title, description, alternates: { canonical: "/guides" },
-  openGraph: { title, description, url: "/guides", type: "website" },
-  twitter: { title, description, card: "summary" },
+  openGraph: { images: [logo], title, description, url: "/guides", type: "website" },
+  twitter: { images: [logo], title, description, card: "summary" },
 };
 export default function Guides() {
   return <>
