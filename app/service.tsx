@@ -1,3 +1,4 @@
+import PlayStoreButton from "./play-store-button";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -76,6 +77,6 @@ export function ServicePage({ service: p }: { service: Service }) {
         {monthly ? "Need a one-off errand? Explore TaskMaster" : "Looking for monthly property care? Explore Guardian"} →
       </Link>
     </main>
-    <footer className={s.footer}><Link href="/">Homevoi</Link><Link href="/guides">Homevoi Guides</Link> <Link href="/privacypolicy">Privacy Policy</Link></footer>
+    <footer className={s.footer}><Link href="/">Homevoi</Link><Link href="/guides">Homevoi Guides</Link> <Link href="/privacypolicy">Privacy Policy</Link><PlayStoreButton /></footer>
   </div>;
 }

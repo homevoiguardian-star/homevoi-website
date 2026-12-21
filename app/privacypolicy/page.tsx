@@ -1,3 +1,4 @@
+import PlayStoreButton from "../play-store-button";
 import type { Metadata } from "next";
 import { logo } from "../site";
 import Image from "next/image";
@@ -58,6 +59,6 @@ export default function PrivacyPolicy() {
         </article>
       </div>
     </main>
-    <footer className={styles.footer}><span>© {new Date().getFullYear()} Homevoi Services Pvt Ltd</span><Link href="/">Home</Link><Link href="/accountdeletion">Account Deletion</Link></footer>
+    <footer className={styles.footer}><span>© {new Date().getFullYear()} Homevoi Services Pvt Ltd</span><Link href="/">Home</Link><Link href="/accountdeletion">Account Deletion</Link><PlayStoreButton /></footer>
   </div>;
 }

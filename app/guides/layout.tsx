@@ -1,3 +1,4 @@
+import PlayStoreButton from "../play-store-button";
 import { logo } from "../site";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,6 +13,6 @@ export default function GuidesLayout({ children }: { children: React.ReactNode }
       <Link className={s.primary+" "+s.accountLink} href="/guides">All guides</Link>
     </div></header>
     <main className={g.main}>{children}</main>
-    <footer className={s.footer}><Link href="/">Homevoi</Link><Link href="/privacypolicy">Privacy Policy</Link></footer>
+    <footer className={s.footer}><Link href="/">Homevoi</Link><Link href="/privacypolicy">Privacy Policy</Link><PlayStoreButton /></footer>
   </div>;
 }

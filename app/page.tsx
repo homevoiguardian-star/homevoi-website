@@ -1,3 +1,4 @@
+import PlayStoreButton from "./play-store-button";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
@@ -95,6 +96,7 @@ export default function HomevoiLanding() {
             <div className={styles.actions}>
               <a className={styles.primary} href="#guardian">Explore Guardian <ArrowUpRight size={17} aria-hidden="true" /></a>
               <a className={styles.secondary} href="#taskmaster">Explore TaskMaster</a>
+              <PlayStoreButton />
             </div>
           </div>
           <div className={styles.heroImage}>
@@ -203,6 +205,7 @@ export default function HomevoiLanding() {
         <span>© {new Date().getFullYear()} Homevoi Services Pvt Ltd</span>
         <Link href="/guides">Homevoi Guides</Link> <Link href="/privacypolicy">Privacy Policy</Link>
         <Link href="/accountdeletion">Account Deletion</Link>
+        <PlayStoreButton />
       </footer>
     </div>
   );

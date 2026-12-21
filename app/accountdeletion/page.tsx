@@ -1,3 +1,4 @@
+import PlayStoreButton from "../play-store-button";
 import type { Metadata } from "next";
 import { logo } from "../site";
 import Image from "next/image";
@@ -36,6 +37,6 @@ export default function AccountDeletion() {
       </section>
       <section className={styles.card} aria-label="Account deletion request form"><DeletionForm /></section>
     </main>
-    <footer className={styles.footer}><Mail size={15} aria-hidden="true" /><span>Need help? <a href="mailto:guardian@homevoi.in">guardian@homevoi.in</a></span></footer>
+    <footer className={styles.footer}><Mail size={15} aria-hidden="true" /><span>Need help? <a href="mailto:guardian@homevoi.in">guardian@homevoi.in</a></span><PlayStoreButton /></footer>
   </div>;
 }
