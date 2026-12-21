@@ -1,3 +1,4 @@
+import { playStoreName, playStoreUrl } from "./play-store";
 import PlayStoreButton from "./play-store-button";
 import Image from "next/image";
 import Link from "next/link";
@@ -64,6 +65,28 @@ const business = {
   ],
 };
 
+const homepage = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": siteUrl + "/#webpage",
+  url: siteUrl + "/",
+  about: { "@id": business["@id"] },
+  isPartOf: {
+    "@type": "WebSite",
+    "@id": siteUrl + "/#website",
+    name: "Homevoi",
+    url: siteUrl + "/",
+    publisher: { "@id": business["@id"] },
+  },
+  relatedLink: [playStoreUrl, signupUrl],
+  mentions: {
+    "@type": "WebPage",
+    name: playStoreName + " on Google Play",
+    url: playStoreUrl,
+    description: "Download the Homevoi Android app for property care and local assistance in Kottayam.",
+  },
+};
+
 function ServiceCharacter({ pose }: { pose: string }) {
   return <span className={styles.serviceCharacter} data-pose={pose} aria-hidden="true" />;
 }
@@ -72,6 +95,7 @@ export default function HomevoiLanding() {
   return (
     <div className={styles.site}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homepage) }} />
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <a className={styles.brand} href="#" aria-label="Homevoi home">
@@ -172,6 +196,10 @@ export default function HomevoiLanding() {
             <div><h2 id="questions-heading">Common Questions</h2></div>
           </div>
           <div className={styles.questions}>
+            <details>
+              <summary>Where can I download the Homevoi app for Android?</summary>
+              <p>Download <a className="underline" href={playStoreUrl}>{playStoreName} on Google Play</a> for free. You can review Guardian inspection photos and request TaskMaster errands in Kottayam. Services are priced separately. You can also <a className="underline" href={signupUrl}>use Homevoi in your browser</a>.</p>
+            </details>
             <details><summary>Can you look after a locked house in Kottayam?</summary><p>Yes. Share the location and size of your home so we can confirm coverage and agree on access before the first visit. With Guardian, you can review photos of the property and approve repair estimates from wherever you live.</p></details>
             <details><summary>Which service should I use for a one-off errand?</summary><p>Choose TaskMaster for requests such as a pharmacy pickup or arranging a plumber. Tasks start at ₹299. We confirm the work and price before you book.</p></details>
             <details>

@@ -1,5 +1,6 @@
 "use client";
 
+import { playStoreUrl } from "./play-store";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import styles from "./analytics.module.css";
@@ -84,7 +85,10 @@ export default function Analytics() {
       if (!a) return;
       const service = a.closest("#guardian, #taskmaster")?.id ||
         (path === "/guardian" || path === "/taskmaster" ? path.slice(1) : "general");
-      if (a.origin === "https://app.homevoi.in") tag("event", "app_click", { ...details, service });
+      if (a.href === playStoreUrl) {
+        const placement = a.closest("footer") ? "footer" : a.closest("details") ? "faq" : "hero";
+        tag("event", "google_play_click", { ...details, service, placement });
+      } else if (a.origin === "https://app.homevoi.in") tag("event", "app_click", { ...details, service });
       else if (a.protocol === "tel:" || a.protocol === "mailto:")
         tag("event", "contact_click", { ...details, method: a.protocol === "tel:" ? "phone" : "email", service });
       else if (a.origin === location.origin && ["/guardian", "/taskmaster"].includes(a.pathname))

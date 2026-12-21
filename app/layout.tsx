@@ -5,7 +5,7 @@ import "./globals.css";
 import { siteUrl, logo, shareImage } from "./site";
 const title = "Homevoi | Property Care & Local Assistance in Kottayam";
 const description =
-  "Professional property care and local assistance in Kottayam, Kerala. From home inspections, cleaning and gardening to everyday tasks, managed through one app.";
+  "Arrange home inspections, cleaning, garden upkeep and local errands in Kottayam, Kerala. Download Homevoi for Android on Google Play or use the web app.";
 
 
 export const metadata: Metadata = {
