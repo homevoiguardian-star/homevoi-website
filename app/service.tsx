@@ -1,3 +1,4 @@
+import { guides } from "./guides/content";
 import PlayStoreButton from "./play-store-button";
 import Image from "next/image";
 import Link from "next/link";
@@ -68,6 +69,14 @@ export function ServicePage({ service: p }: { service: Service }) {
       <section>
         <div className={s.sectionHeading}><h2>Before you book</h2></div>
         <div className={s.questions}>{p.questions.map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+      </section>
+      <section>
+        <div className={s.sectionHeading}><h2>{monthly ? "Planning a home visit" : "Planning a local task"}</h2></div>
+        <div className={s.questions}>
+          {guides.filter(guide => Boolean(guide.task) === !monthly).slice(0, 2).map(guide =>
+            <Link key={guide.slug} className={s.detailLink} href={"/guides/" + guide.slug}>{guide.title} →</Link>
+          )}
+        </div>
       </section>
       <section className={s.contact}>
         <div><h2>Check coverage in Kottayam</h2><p>Tell us your locality and what you need help with.</p></div>

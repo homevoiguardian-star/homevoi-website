@@ -1,5 +1,61 @@
 export const guides = [
   {
+    slug: "vacant-home-inspection-report-kottayam", topic: "Inspection reports",
+    title: "What should a vacant home inspection report include in Kottayam?",
+    intro: "Ask for dated photos, a list of rooms visited and a clear next step for each issue. Here’s how to review a report from abroad.",
+    sections: [
+      ["Check what the visitor could see", "Start with the date and the areas covered. In a two-storey house, a locked upstairs room can easily disappear from the report. Ask the visitor to mark it as unchecked and suggest a date for access. Keep a separate list of spaces you asked them to leave closed."],
+      ["Look at photos in pairs", "A close-up of peeling paint tells you little about its location. Pair it with a wider shot that shows the room and the nearest door or window. Compare it with the same view from the last visit. If there is no earlier photo, use this one as the starting point."],
+      ["Separate observations from decisions", "A visitor may see a stain below a window. The cause still needs investigation. Ask who can assess it, whether there is a visit fee and when you can expect a quote. Approve any repair separately once you have the scope and price."],
+      ["Decide what to carry forward", "At the next visit, check the previous report first. For each open item, look for a new photo, a completion note or a reason the visitor could not check it. Homevoi Guardian includes monthly visual checks and photos in Kottayam. Arrange a specialist assessment separately if you need one."],
+    ],
+    label: "Sample inspection entry",
+    example: "12 June · Upstairs bedroom, east window. The paint below the sill is peeling further than in the May photo. Both views attached. Owner to decide by 15 June whether to request a technician’s estimate. No repairs approved.",
+    next: "coordinate-home-repairs-from-abroad",
+  },
+  {
+    slug: "locked-house-cleaning-kottayam", topic: "Cleaning",
+    title: "How to arrange cleaning for a locked house in Kottayam",
+    intro: "A house closed for months may need more than a routine clean. Use a room-by-room list to get a clear quote before you travel.",
+    sections: [
+      ["Pick the rooms you need first", "If your family arrives late at night, start with the path from the front door, one bedroom, a bathroom and the kitchen. List the other rooms separately. For a house with a second kitchen or an enclosed veranda, name those spaces explicitly so both quotes cover the same area."],
+      ["Check what routine cleaning covers", "Homevoi Guardian’s monthly visit includes sweeping or vacuuming, mopping, dusting reachable surfaces, removing cobwebs and lightly wiping kitchen and bathroom surfaces. If you need inside cupboards cleaned, old grease removed or an extra visit before arrival, ask about availability and a separate price."],
+      ["Agree on access and supplies", "Confirm who will open the gate and house, whether water and electricity are available and who brings supplies. Tell the cleaner which cupboards to leave closed and whether they can move furniture. Ask for a call before anything is discarded."],
+      ["Review the result before arrival", "Ask for a photo of each priority room and a short list of anything unfinished. If the kitchen still needs work, decide whether to approve an extra visit or arrange it after you arrive."],
+    ],
+    label: "A request for an itemised quote",
+    example: "Our three-bedroom house in Kottayam has been closed for seven months. Please quote for floors and reachable surfaces throughout, then separately for the inside of the empty kitchen cupboards. Leave bedroom wardrobes closed. Can you finish by Friday afternoon?",
+    next: "vacant-house-maintenance-cost-kerala",
+  },
+  {
+    slug: "grocery-pickup-kottayam", topic: "Grocery pickup", task: true,
+    title: "How to arrange grocery pickup in Kottayam from abroad",
+    intro: "Sending groceries to family in Kottayam? Agree on a budget, substitutions and a delivery window before someone goes to the shop.",
+    sections: [
+      ["Choose between collection and shopping", "If your parents have already placed an order, confirm the shop has packed it and ask what the person collecting it needs to show. If someone needs to shop from a list, give the pack size and quantity for each item. Include the shop’s branch or nearest landmark."],
+      ["Give a rule for missing items", "For a 1 kg packet of rice flour, would two 500 g packets work? Say whether the brand matters and what to do if the smaller packets cost more. If you will be asleep during the visit, agree on a skip list so your family does not have to wait for a reply."],
+      ["Separate the grocery bill from the fee", "Homevoi TaskMaster starts at ₹299 per task. Ask for the actual service quote and confirm how to pay for the shopping. For example, if groceries cost ₹850 and the confirmed service fee is ₹350, the total is ₹1,200. Those figures are illustrative."],
+      ["Confirm the handover", "Choose a time in India when someone can receive the bags. Agree on whom to call if the recipient is unavailable. Check the bill against any substitutions and confirm the delivery with your family."],
+    ],
+    label: "A shopping list you can copy",
+    example: "Please buy 1 kg of rice flour and two 500 ml packets of milk from the shop we agreed on. Two half-kilo flour packets are fine. Keep the shopping under ₹300 and skip anything unavailable. Please confirm your fee separately and call my father before delivery.",
+    next: "returning-to-kerala-home",
+  },
+  {
+    slug: "hospital-appointment-booking-kottayam", topic: "Appointment booking", task: true,
+    title: "How to book a hospital appointment in Kottayam for a parent",
+    intro: "If you live away from Kottayam, a local representative can help with booking. Start with your parent’s preferred hospital, department and dates.",
+    sections: [
+      ["Check the booking route first", "Ask your parent which hospital and branch they want to visit. Check the hospital’s own appointment desk or website for direct booking. Ask whether a representative can book on their behalf and whether the hospital needs to speak to them directly."],
+      ["Write down two suitable times", "Use dates and Indian local time. Check when your parent can travel and whether they prefer to wait for a particular doctor. Agree on what to do if only a different doctor or branch is available."],
+      ["Confirm the costs before committing", "Ask whether the hospital charges a booking fee and whether it is separate from the consultation fee. If you use Homevoi TaskMaster, confirm the assistance fee before booking. This service covers non-medical coordination. Your parent and their healthcare provider make clinical decisions."],
+      ["Send one clear confirmation", "Share the hospital branch, department, appointment date, reporting time and booking reference with your parent. If the desk only accepts walk-ins, record the registration hours and make clear that there is no reserved appointment."],
+    ],
+    label: "A booking request you can adapt",
+    example: "My mother would like a follow-up with her usual doctor at the Kottayam branch. Tuesday or Thursday morning works. Please check the reporting time and any fee first. If neither day is available, send the next two dates before booking.",
+    next: "grocery-pickup-kottayam",
+  },
+  {
     slug: "maintain-a-home-in-kerala-from-abroad", topic: "Monthly care",
     title: "How to maintain your Kerala home while living abroad",
     intro: "A message saying “everything looks fine” tells you very little about what changed. Use a monthly visit plan that makes small changes easy to spot, even from another country.",
@@ -11,7 +67,7 @@ export const guides = [
     ],
     label: "A message to send before a visit",
     example: "Please take the usual doorway photos and a close-up of the patch beside the dining room window. Tell me if it has grown since last month. Send an estimate before arranging any repair.",
-    next: "locked-house-kottayam",
+    next: "vacant-home-inspection-report-kottayam",
   },
   {
     slug: "vacant-house-maintenance-cost-kerala", topic: "Costs",
@@ -66,7 +122,7 @@ export const guides = [
     ],
     label: "A grocery request you can adapt",
     example: "Please collect the order from our usual shop and deliver it between 4 and 5 pm if available. Call before arriving. If anything is missing, skip it and let me know the revised total.",
-    next: "coordinate-home-repairs-from-abroad",
+    next: "hospital-appointment-booking-kottayam",
   },
   {
     slug: "compare-nri-property-care-kerala", topic: "Choosing a provider",
@@ -108,6 +164,6 @@ export const guides = [
     ],
     label: "If you have only one day",
     example: "Prioritise access, working utilities, a prepared bedroom and bathroom, and a plan for the first meal. Leave cosmetic work and non-urgent garden projects for after you arrive.",
-    next: "kerala-monsoon-home-checklist",
+    next: "locked-house-cleaning-kottayam",
   },
 ];
